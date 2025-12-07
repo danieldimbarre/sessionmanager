@@ -14,6 +14,13 @@ const watchMode = process.argv.findIndex((arg) => arg === '--watch') >= 0;
      */
     const buildConfigs = [
         {
+            label: 'client',
+            platform: 'browser',
+            entryPoints: ['./src/client/index.ts'],
+            target: ['chrome93'],
+            format: 'iife',
+        },
+        {
             label: 'server',
             platform: 'node',
             entryPoints: ['./src/server/index.ts'],
