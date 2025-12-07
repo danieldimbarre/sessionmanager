@@ -14,13 +14,6 @@ const watchMode = process.argv.findIndex((arg) => arg === '--watch') >= 0;
      */
     const buildConfigs = [
         {
-            label: 'client',
-            platform: 'browser',
-            entryPoints: ['./src/client/index.ts'],
-            target: ['chrome93'],
-            format: 'iife',
-        },
-        {
             label: 'server',
             platform: 'node',
             entryPoints: ['./src/server/index.ts'],
@@ -40,7 +33,7 @@ const watchMode = process.argv.findIndex((arg) => arg === '--watch') >= 0;
                         });
 
                         build.onResolve({ filter: /.*/ }, (args) => {
-                            if (!args.path.match(/^@(server|client|common)/) && args.kind === 'import-statement') {
+                            if (!args.path.match(/^@(server|client)/) && args.kind === 'import-statement') {
                                 let modulePath;
 
                                 if (args.path.startsWith('@/')) {
@@ -66,15 +59,7 @@ const watchMode = process.argv.findIndex((arg) => arg === '--watch') >= 0;
                     },
                 },
             ],
-        },
-        {
-            label: 'shared',
-            platform: 'neutral',
-            entryPoints: ['./src/shared/index.ts'],
-            target: ['es2020'],
-            format: 'cjs',
-            noMinify: true,
-        },
+        }
     ];
 
     for (const config of buildConfigs) {
